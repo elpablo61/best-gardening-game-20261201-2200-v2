@@ -246,7 +246,9 @@ function drawSeedShop(ctx, game) {
     ctx.fillText(`${crop.key}. ${crop.name}`, r.x + 8, r.y + 18);
     ctx.fillStyle = PALETTE.muted;
     ctx.font = '12px sans-serif';
-    ctx.fillText(`${crop.days}d · sells ${crop.sell}c · x${game.seeds[crop.id]}`, r.x + 8, r.y + 34);
+    const price = sellPrice(game, crop.id);
+    const fair = price !== crop.sell ? ' · Fair x2' : '';
+    ctx.fillText(`${crop.days}d · sells ${price}c${fair} · x${game.seeds[crop.id]}`, r.x + 8, r.y + 34);
     ctx.fillText(crop.blurb, r.x + 8, r.y + 50);
     ctx.fillStyle = game.coins >= crop.cost ? PALETTE.leaf : '#b09a7e';
     const buy = shopBuyRect(k);
